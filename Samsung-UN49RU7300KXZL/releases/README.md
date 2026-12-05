@@ -11,7 +11,7 @@ All rows refer to local builds of upstream XuperTV 1.6.15. The packages were sig
 | Hydra activation adaptation | `DA40A8BCCFF4F13C24FB2655766915A6B0C94985A5C9B501D8DB5B043AE9F8DE` | Signal resolved; visual playback and persistence were pending at that stage |
 | Maintenance test package (source snapshot 0.1.0) | `863D4A2A5040F5655F4262E8B730C5FFE05DEB831669F68B5FF6FF3C31FB9251` | Installed privately; user confirmed a channel and a movie, restart persistence pending |
 | Maintenance test candidate 3 (source snapshot 0.2.0) | `237639E14B1403CA9E0DDE5F64260228799FF134DB14DE7ECA981D3C12812683` | Installed privately; user confirmed channel and movie audio and video, restart persistence unverified |
-| Maintenance test candidate 4 (unreleased) | `3DC3BF34E0A4FE0049EFF168771CF5754172FE094C73A6CC4C9431D0E6BC5B40` | Installed privately; playback confirmation and restart persistence pending |
+| Maintenance test candidate 4 (unreleased) | `3DC3BF34E0A4FE0049EFF168771CF5754172FE094C73A6CC4C9431D0E6BC5B40` | Installed privately; user confirmed channel and movie audio and video; season display and restart persistence unverified |
 
 See the [device changelog](../CHANGELOG.md) and local-only state for details. Publishing a release asset requires a separately reviewed, distributable, non-personal build.
 

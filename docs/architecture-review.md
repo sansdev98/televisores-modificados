@@ -2,7 +2,7 @@
 
 Analysis: 2026-12-05, source revision `091a1b4`. Archify TypeScript adapter scanned three JavaScript files; tests were excluded as tests and Python files were not analyzed by this adapter. It reported 0 errors, 43 warnings and 67 informational signals. No rules were suppressed. These are complexity and nesting leads, not confirmed defects or security findings.
 
-Catalog error handling and season grouping were extracted into named helpers and covered by offline tests. The catalog loader A dropped from complexity 27 (warning) to 15 (info), and catalog loader M dropped from 47 to 37 (warning). The new season grouping helper registers as an informational signal; as a result the overall count rose from 109 to 110 while warnings dropped from 44 to 43. A private candidate containing these changes was installed on the TV; playback validation is pending.
+Catalog error handling and season grouping were extracted into named helpers and covered by offline tests. The catalog loader A dropped from complexity 27 (warning) to 15 (info), and catalog loader M dropped from 47 to 37 (warning). The new season grouping helper registers as an informational signal; as a result the overall count rose from 109 to 110 while warnings dropped from 44 to 43. A private candidate containing these changes was installed on the TV; the user confirmed a channel and a movie play with audio and video. Series season display and restart persistence remain unverified.
 
 Each current signal is listed below. The priority is triage priority, not proof of severity. Function names are analyzer labels for bundled/minified code, not verified public APIs. A single line may contain several functions. The historical baseline is retained in [architecture-findings.md](architecture-findings.md).
 
