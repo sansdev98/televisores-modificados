@@ -1,6 +1,6 @@
 # Changelog
 
-This is a record of local modifications to upstream app version 1.6.15. Hashes identify device-signed historical builds, not public redistribution artifacts. All observations were recorded on 2026-12-04.
+This is a record of local modifications to upstream app version 1.6.15. Hashes identify device-signed historical builds, not public redistribution artifacts. Entries are dated according to their recorded observations.
 
 ## Unreleased
 

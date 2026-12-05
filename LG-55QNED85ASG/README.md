@@ -12,6 +12,8 @@ The latest recorded state is webOS 25, firmware 33.31.75, with Homebrew Channel,
 
 The user confirmed Win Sports+ playback after the HLS proxy fix. The active proxy's recorded SHA-256 is `59669ac7f99c89f26f03f06e01e9bc7d793573d88104521162310e245911a9fc`; the active file was retrieved from the TV and verified on 2026-12-05. `src/xuper/apply_proxy_patch.py` reconstructs it from the original file only when both SHA-256 checks match; it does not deploy anything. `src/xuper/experimental/hls-manifest.js` is a later experimental snapshot, not an approved or installed release; do not deploy it automatically. The full local-only recovery record is `local/xuper-review/PARCHE.md`.
 
+On 2026-12-05 the user separately confirmed that the Hydra app played Warner HD+ with audio and video. This observation concerns Hydra, not the Not-Yitan proxy patch above; restart persistence was not checked.
+
 The tested Directv Sports PC stream was 8K, exceeding this TV's 4K capability. The user explicitly rejected conversion or transcoding as a workaround. Error code 4 alone does not prove a resolution incompatibility.
 
 ## Tests and history
