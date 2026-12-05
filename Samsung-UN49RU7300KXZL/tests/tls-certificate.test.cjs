@@ -23,13 +23,20 @@ test('media TLS accepts trusted origin and rejects untrusted or mismatched certi
     const source=fs.readFileSync(path.join(__dirname,'../src/service/tizen-service.js'),'utf8');
     const start=source.indexOf('function mediaRequestResolvedAddress('),end=source.indexOf('function sourceLength(',start);
     assert(start>=0&&end>start);
-    const context={urlmod:url,dnsx:{cached:()=>null,dial:(host,ips)=>ips[0]},isCacheFlyIp:()=>false,httpsAgent:false,httpAgent:false};
+    const context={urlmod:url,dnsx:{cached:()=>null,dial:(host,ips)=>ips[0]},isCacheFlyIp:()=>false,trustedCdnHosts:[],httpsAgent:false,httpAgent:false};
     vm.createContext(context);vm.runInContext(source.slice(start,end),context);
     const options=context.mediaRequest({url:`https://good.test:${port}/`,headers:{}},'GET',{},'127.0.0.1').options;
     const request=opts=>new Promise(resolve=>{const req=https.request(opts,res=>{res.resume();res.on('end',()=>resolve({status:res.statusCode}))});req.on('error',error=>resolve({error}));req.end()});
     assert.equal((await request({...options,ca:cert})).status,200);
     assert.equal((await request(options)).error.code,'DEPTH_ZERO_SELF_SIGNED_CERT');
     assert.equal((await request({...options,ca:cert,servername:'wrong.test'})).error.code,'ERR_TLS_CERT_ALTNAME_INVALID');
+    context.trustedCdnHosts=['edge.swzablvpm.example'];
+    context.isCacheFlyIp=()=>true;
+    const cdn=context.mediaRequest({url:'http://edge.swzablvpm.example:80/',headers:{}},'GET',{},'127.0.0.1').options;
+    assert.equal(cdn.servername,'cachefly.net');
+    assert.equal((await request({...cdn,port,ca:cert})).status,200);
+    assert.equal((await request({...cdn,port})).error.code,'DEPTH_ZERO_SELF_SIGNED_CERT');
+    assert.equal((await request({...cdn,port,ca:cert,servername:'wrong.test'})).error.code,'ERR_TLS_CERT_ALTNAME_INVALID');
     const previous=process.env.NODE_TLS_REJECT_UNAUTHORIZED;
     try {
       process.env.NODE_TLS_REJECT_UNAUTHORIZED='0';
