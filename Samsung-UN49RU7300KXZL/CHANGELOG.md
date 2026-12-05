@@ -6,7 +6,7 @@ This is a record of local modifications to upstream app version 1.6.15. Hashes i
 
 ### Security
 
-- A private test candidate enables HTTPS certificate verification and blocks insecure playlist redirects. Offline TLS tests passed; compatibility and playback on the TV are pending user confirmation. See the [TLS review](../docs/tls-review.md).
+- A private test candidate enabled HTTPS certificate verification and blocked insecure playlist redirects. Offline TLS tests passed, but the user reported channels failed to open. The previous candidate was restored and playback reconfirmed; the root cause remains under investigation. See the [TLS review](../docs/tls-review.md).
 
 ## Maintenance source snapshot 0.3.0 — 2026-12-05
 
