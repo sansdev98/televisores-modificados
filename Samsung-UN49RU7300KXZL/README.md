@@ -6,7 +6,7 @@ The latest recorded device is Tizen 5.0, firmware T-MSLUABC-1510.0. Its complete
 
 The port is based on [XuperTV-Samsung-Tizen](https://github.com/CLGxA/XuperTV-Samsung-Tizen), commit `bcc1bea6d3ed168851268b87e1536ac4ae09c026`, with activation adapted from [Hydra for webOS](https://github.com/cristianco7/XUPER-HYDRA-PORT-WEBOS) 3.1.102. Code licenses, including the bundled node-forge license, are in `licenses/`; they do not necessarily cover third-party artwork or assets.
 
-The source under `src/` contains maintainability changes on top of the upstream-derived snapshot. The user confirmed channel and movie playback on the first maintenance build. A later private test candidate adds category and catalog changes; the user confirmed a channel plays with audio and video, while a movie test and restart persistence remain pending. These are partial, minified upstream-derived files, not a complete buildable application. Changes include loopback-only listeners, navigation, error recovery and Hydra activation. The original service disables TLS certificate validation; that behavior remains unchanged.
+The source under `src/` contains maintainability changes on top of the upstream-derived snapshot. The user confirmed channel and movie playback on the first maintenance build. A later private test candidate adds category and catalog changes; the user confirmed a channel and a movie play with audio and video. Restart persistence remains unverified. These are partial, minified upstream-derived files, not a complete buildable application. Changes include loopback-only listeners, navigation, error recovery and Hydra activation. The original service disables TLS certificate validation; that behavior remains unchanged.
 
 ## Tests and history
 

@@ -7,7 +7,7 @@ This is a record of local modifications to upstream app version 1.6.15. Hashes i
 ### Changed
 
 - Split category mapping and catalog item normalization into focused helpers, with characterization tests and independent differential review.
-- A device-signed test candidate was installed privately; the user confirmed a channel plays with audio and video. A movie test and restart persistence remain pending.
+- A device-signed test candidate was installed privately; the user confirmed a channel and a movie play with audio and video. Restart persistence remains unverified.
 
 ## Maintenance source snapshot 0.1.0 — 2026-12-05
 
