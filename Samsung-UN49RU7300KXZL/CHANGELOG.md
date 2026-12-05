@@ -2,6 +2,12 @@
 
 This is a record of local modifications to upstream app version 1.6.15. Hashes identify device-signed historical builds, not public redistribution artifacts. Entries are dated according to their recorded observations.
 
+## Unreleased
+
+### Changed
+
+- Extracted catalog response error handling and series season grouping into named helpers, with offline characterization tests. These changes have not been installed or tested on the TV.
+
 ## Maintenance source snapshot 0.2.0 — 2026-12-05
 
 ### Changed
