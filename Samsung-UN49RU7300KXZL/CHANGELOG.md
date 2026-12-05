@@ -6,7 +6,7 @@ This is a record of local modifications to upstream app version 1.6.15. Hashes i
 
 ### Changed
 
-- Extracted catalog response error handling and series season grouping into named helpers, with offline characterization tests. These changes have not been installed or tested on the TV.
+- Extracted catalog response error handling and series season grouping into named helpers, with offline characterization tests. A private candidate was installed; playback validation is pending.
 
 ## Maintenance source snapshot 0.2.0 — 2026-12-05
 
