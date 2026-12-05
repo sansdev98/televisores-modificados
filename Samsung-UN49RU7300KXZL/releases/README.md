@@ -9,5 +9,6 @@ All rows refer to local builds of upstream XuperTV 1.6.15, recorded on 2026-12-0
 | Startup and catalog recovery | `DB880F7692920AFBBB70A0779C842348751515DE8BCBC6A7825A48CB1F7CBCD1` | Categories and banners confirmed after restart with Windows signed out |
 | Reconnection and error handling | `A43653D160A018C24F49BD9DEA5C48C1D3FCEEC4FF81273142DB85BF74E06DCC` | Installed; activation still rejected at that stage |
 | Hydra activation adaptation | `DA40A8BCCFF4F13C24FB2655766915A6B0C94985A5C9B501D8DB5B043AE9F8DE` | Latest recorded installation; signal resolved, visual playback and persistence pending |
+| Maintenance test package (source snapshot 0.1.0) | `863D4A2A5040F5655F4262E8B730C5FFE05DEB831669F68B5FF6FF3C31FB9251` | Installed privately; user confirmed a channel and a movie, restart persistence pending |
 
 See the [device changelog](../CHANGELOG.md) and local-only state for details. Publishing a release asset requires a separately reviewed, distributable, non-personal build.

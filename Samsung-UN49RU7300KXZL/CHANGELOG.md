@@ -2,6 +2,18 @@
 
 This is a record of local modifications to upstream app version 1.6.15. Hashes identify device-signed historical builds, not public redistribution artifacts. All observations were recorded on 2026-12-04.
 
+## Maintenance source snapshot 0.1.0 — 2026-12-05
+
+### Changed
+
+- Split activation, catalog mapping, live resolution, detail mapping, and media request construction into focused helpers. The upstream app version remains 1.6.15.
+- A device-signed test package containing these changes was installed privately; the user confirmed a channel and a movie played with audio and video. Restart persistence remains unverified.
+- Added focused local tests and independent differential reviews. Static analysis still reports unresolved complexity findings; see the project findings inventory.
+
+### Known issues
+
+- TLS certificate validation remains disabled by the upstream service. The test package is device-specific and is not a public release asset.
+
 ## Hydra activation snapshot — 2026-12-04
 
 ### Changed

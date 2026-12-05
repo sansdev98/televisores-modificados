@@ -1,6 +1,6 @@
 # Archify complexity findings
 
-The 2026-12-05 analysis reported 112 static complexity signals: 49 warnings and 63 informational findings. They are maintenance signals, not confirmed defects. This inventory preserves every finding; none is marked fixed merely because files moved. The source snapshots have since moved from `codigo/` to `src/`.
+The 2026-12-05 analysis reported 112 static complexity signals: 49 warnings and 63 informational findings. They are maintenance signals, not confirmed defects. This inventory preserves every finding; none is marked fixed merely because files moved. The source snapshots have since moved from `codigo/` to `src/`. A later refactor split activation, catalog and detail mapping, live resolution and media request construction. A device-signed test package was installed privately and the user confirmed a channel and movie; restart persistence remains unverified. A subsequent local scan reports 110 signals (45 warning, 65 info), including 39 in embedded node-forge.
 
 The application snapshot is minified and the service includes third-party node-forge. The eight current Samsung tests cover selected behaviors, not all branches or Tizen runtime compatibility. Safely resolving each signal requires identifying upstream source ownership, obtaining maintainable source where available, adding behavioral tests, and validating on the target device before replacing the installed package. The previously installed build has not been changed.
 
