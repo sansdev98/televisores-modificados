@@ -20,3 +20,12 @@
 !/Samsung-UN49RU7300KXZL/codigo/service/tizen-service.js
 # Los datos y copias locales nunca se incorporan por defecto.
 **/local/
+
+# Defensa adicional en carpetas permitidas.
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.pem
+**/*.wgt
+**/*.ipk
+**/*.log
