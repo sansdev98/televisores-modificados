@@ -6,6 +6,7 @@ This history records observed upstream versions and local changes; it does not c
 
 ### Added
 
+- Added a fail-closed tool to reconstruct the verified local proxy patch from the exact original without deployment.
 - Preserved the later HLS helper as an explicitly experimental source snapshot with offline tests.
 
 ## 2026-12-04 — Hydra 3.1.102
@@ -26,4 +27,4 @@ This history records observed upstream versions and local changes; it does not c
 
 ### Known issues
 
-- The exact installed proxy is identified by its recorded hash but was not found in the local files; later experimental files are not an approved replacement.
+- The exact active proxy was recovered and matched to its recorded hash on 2026-12-05; later experimental files are not an approved replacement.

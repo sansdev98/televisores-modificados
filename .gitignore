@@ -11,7 +11,10 @@
 !/docs/architecture-findings.md
 !/LG-55QNED85ASG/src/
 !/LG-55QNED85ASG/src/xuper/
+/LG-55QNED85ASG/src/xuper/*
+!/LG-55QNED85ASG/src/xuper/apply_proxy_patch.py
 !/LG-55QNED85ASG/src/xuper/experimental/
+/LG-55QNED85ASG/src/xuper/experimental/*
 !/LG-55QNED85ASG/src/xuper/experimental/hls-manifest.js
 !/LG-55QNED85ASG/tests/
 !/LG-55QNED85ASG/releases/
@@ -34,3 +37,5 @@
 **/*.wgt
 **/*.ipk
 **/*.log
+**/__pycache__/
+**/*.pyc
