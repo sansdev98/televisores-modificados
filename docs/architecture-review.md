@@ -13,6 +13,8 @@ Each current signal is listed below. The priority is triage priority, not proof 
 | service | 1 | 9 | Characterize activation, upstream requests, and error paths before changes; respect the Tizen runtime. |
 | third-party | 17 | 22 | Embedded node-forge: retain upstream implementation and license; verify provenance and runtime compatibility before any dependency replacement. |
 
+The highest current application lead, `st` (complexity 190), handles remote-control actions across multiple UI states; changing it safely requires state-specific navigation and playback tests. The streaming proxy `forward` (complexity 34) handles network forwarding, so its TLS behavior needs the separate [TLS review](tls-review.md) and certificate-failure coverage before refactoring. Splitting either function solely to move a metric would not establish runtime equivalence. The 39 embedded node-forge leads remain third-party maintenance work rather than evidence of defects.
+
 ## Current findings
 
 Locations link to the analyzed source revision. The analyzer reports line numbers but no columns; multiple functions can share a line in minified code. IDs and complexity values distinguish those records, but the links alone do not identify their exact column.

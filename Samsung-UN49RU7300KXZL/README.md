@@ -11,3 +11,5 @@ The source under `src/` contains maintainability changes on top of the upstream-
 ## Tests and history
 
 From the repository root, run `node --test Samsung-UN49RU7300KXZL/tests/*.test.cjs`. These tests use local simulations and do not access a TV or external service. Tests under `local/` that access real services are excluded. See [CHANGELOG.md](CHANGELOG.md) and the [release inventory](releases/README.md). Signed device-specific packages and credentials must remain private.
+
+The [TLS review](../docs/tls-review.md) identifies the unverified upstream request paths and the evidence required for a safe fix.
