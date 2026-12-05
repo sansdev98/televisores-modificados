@@ -1,27 +1,32 @@
-# Publicación por lista permitida; todo lo demás es local por defecto.
+# Deny by default; add reviewed public paths explicitly.
 /*
 !/.gitignore
 !/README.md
-!/LG-55QNED85ASG/
-!/Samsung-UN49RU7300KXZL/
-/LG-55QNED85ASG/*
-!/LG-55QNED85ASG/README.md
-/Samsung-UN49RU7300KXZL/*
-!/Samsung-UN49RU7300KXZL/README.md
-!/Samsung-UN49RU7300KXZL/pruebas/
-!/Samsung-UN49RU7300KXZL/licencias/
-!/Samsung-UN49RU7300KXZL/codigo/
-/Samsung-UN49RU7300KXZL/codigo/*
-!/Samsung-UN49RU7300KXZL/codigo/js/
-!/Samsung-UN49RU7300KXZL/codigo/service/
-/Samsung-UN49RU7300KXZL/codigo/js/*
-/Samsung-UN49RU7300KXZL/codigo/service/*
-!/Samsung-UN49RU7300KXZL/codigo/js/app.js
-!/Samsung-UN49RU7300KXZL/codigo/service/tizen-service.js
-# Los datos y copias locales nunca se incorporan por defecto.
+!/AGENTS.md
+!/MEMORY.md
+!/*/
+/*/*
+!/*/README.md
+!/*/CHANGELOG.md
+!/docs/architecture-findings.md
+!/LG-55QNED85ASG/src/
+!/LG-55QNED85ASG/src/xuper/
+!/LG-55QNED85ASG/src/xuper/experimental/
+!/LG-55QNED85ASG/src/xuper/experimental/hls-manifest.js
+!/LG-55QNED85ASG/tests/
+!/LG-55QNED85ASG/releases/
+!/Samsung-UN49RU7300KXZL/src/
+/Samsung-UN49RU7300KXZL/src/*
+!/Samsung-UN49RU7300KXZL/src/js/
+!/Samsung-UN49RU7300KXZL/src/service/
+/Samsung-UN49RU7300KXZL/src/js/*
+/Samsung-UN49RU7300KXZL/src/service/*
+!/Samsung-UN49RU7300KXZL/src/js/app.js
+!/Samsung-UN49RU7300KXZL/src/service/tizen-service.js
+!/Samsung-UN49RU7300KXZL/tests/
+!/Samsung-UN49RU7300KXZL/licenses/
+!/Samsung-UN49RU7300KXZL/releases/
 **/local/
-
-# Defensa adicional en carpetas permitidas.
 **/*.key
 **/*.p12
 **/*.pfx

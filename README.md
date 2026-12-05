@@ -1,10 +1,12 @@
-# Modificaciones de televisores
+# TV modifications
 
-Registro y herramientas para dos televisores, organizados por equipo:
+A device-oriented repository documenting modifications, sources, tests, and observed release history for:
 
-- [LG 55QNED85ASG](LG-55QNED85ASG/README.md): webOS, Homebrew, CleanYourTV y Xuper.
-- [Samsung UN49RU7300KXZL](Samsung-UN49RU7300KXZL/README.md): Tizen 5.0 y adaptación de Xuper.
+- [LG 55QNED85ASG](LG-55QNED85ASG/README.md) — webOS, Homebrew, CleanYourTV, and Xuper.
+- [Samsung UN49RU7300KXZL](Samsung-UN49RU7300KXZL/README.md) — Tizen and Xuper.
 
-Cada carpeta documenta fuentes, modificaciones y comprobaciones. Las carpetas `local/` contienen las copias de trabajo y no se publican. No hay que incluir claves, certificados, sesiones, registros personales ni paquetes firmados en Git. El código y los recursos de terceros conservan sus propias licencias; las imágenes y otros activos no quedan automáticamente cubiertos por la licencia del código.
+Each device has its own `README.md`, `CHANGELOG.md`, `src/`, `tests/`, and `releases/` where applicable. Historical device state and private material remain in the ignored `local/ESTADO-TV.md` and `local/` directories and are not present in a public clone. Read the relevant local state before operating a TV. Each source file retains its upstream license and provenance.
 
-La estructura permite añadir una carpeta por cada equipo futuro. Antes de actuar sobre uno, consulta sus documentos locales de estado y recuperación. Las pruebas descritas son locales: no instalan ni modifican nada en un TV.
+To add a TV, create its own device folder and README; `.gitignore` denies other files by default until they are reviewed and explicitly allowed. Never commit keys, certificates, signed packages, sessions, or private logs. Historic package hashes in release inventories identify existing packages; they do not imply that a reproducible or redistributable binary exists.
+
+The [architecture findings inventory](docs/architecture-findings.md) records the current review status of the 112 static complexity signals.

@@ -1,19 +1,13 @@
 # Samsung UN49RU7300KXZL
 
-Tizen 5.0 y firmware T-MSLUABC-1510.0 según el registro del 4 de diciembre de 2026. El estado completo, los paquetes firmados y las copias de recuperación se conservan en `local/ESTADO.md` y `local/`; no se publican. La carpeta original `G:\Samsung-Xuper` permanece intacta.
+The latest recorded device is Tizen 5.0, firmware T-MSLUABC-1510.0. Its complete local-only history, signed packages, and recovery copies are in `local/ESTADO-TV.md` and `local/`; the original `G:\Samsung-Xuper` workspace remains unchanged.
 
-## Fuentes y cambios
+## Sources and changes
 
-La adaptación parte de [XuperTV-Samsung-Tizen](https://github.com/CLGxA/XuperTV-Samsung-Tizen), revisión `bcc1bea6d3ed168851268b87e1536ac4ae09c026`; se contrastó la activación con [Hydra para webOS](https://github.com/cristianco7/XUPER-HYDRA-PORT-WEBOS) 3.1.102. Las licencias del código y de node-forge incluido en el servicio se conservan en `licencias/`; no abarcan necesariamente imágenes, logotipos u otros recursos de terceros.
+The port is based on [XuperTV-Samsung-Tizen](https://github.com/CLGxA/XuperTV-Samsung-Tizen), commit `bcc1bea6d3ed168851268b87e1536ac4ae09c026`, with activation adapted from [Hydra for webOS](https://github.com/cristianco7/XUPER-HYDRA-PORT-WEBOS) 3.1.102. Code licenses, including the bundled node-forge license, are in `licenses/`; they do not necessarily cover third-party artwork or assets.
 
-Los cambios locales incluyen servicios limitados a loopback, navegación, recuperación de errores y adaptación de activación. La última prueba en el equipo devolvió 38 categorías, 30 canales y una señal resuelta; todavía faltaban la confirmación de imagen y sonido y la persistencia tras reiniciar. El código original desactiva la verificación TLS y esa situación no se corrigió aquí.
+The modified source snapshots are in `src/`. They are partial, minified upstream-derived files, not a complete buildable application. Changes include loopback-only listeners, navigation, error recovery and Hydra activation. The last device test returned categories, channels and a resolved stream; visual playback and persistence were still pending. The original service disables TLS certificate validation; that behavior remains unchanged.
 
-## Pruebas
+## Tests and history
 
-Las ocho pruebas en `pruebas/` usan Node y simulaciones locales, sin conectar al televisor ni llamar a servicios remotos. Requieren `codigo/js/app.js` y `codigo/service/tizen-service.js`, instantáneas de los dos archivos modificados. Son solo parte del paquete y no constituyen por sí solos una aplicación instalable. Desde PowerShell:
-
-```powershell
-Get-ChildItem Samsung-UN49RU7300KXZL/pruebas/*.cjs | ForEach-Object { node $_.FullName }
-```
-
-Las pruebas de activación y catálogo reales conservadas en `local/` acceden a servicios externos y no forman parte de esta comprobación. No ejecutar instaladores ni paquetes firmados durante la revisión.
+From the repository root, run `Get-ChildItem Samsung-UN49RU7300KXZL/tests/*.cjs | ForEach-Object { node $_.FullName }` in PowerShell. These eight tests use local simulations and do not access a TV or external service. Tests under `local/` that access real services are excluded. See [CHANGELOG.md](CHANGELOG.md) and the [release inventory](releases/README.md). Signed device-specific packages and credentials must remain private.
