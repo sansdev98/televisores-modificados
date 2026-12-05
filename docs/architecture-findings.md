@@ -1,8 +1,10 @@
 # Archify complexity findings
 
-The 2026-12-05 analysis reported 112 static complexity signals: 49 warnings and 63 informational findings. They are maintenance signals, not confirmed defects. This inventory preserves every finding; none is marked fixed merely because files moved. The source snapshots have since moved from `codigo/` to `src/`. A later refactor split activation, catalog and detail mapping, live resolution and media request construction. A device-signed test package was installed privately and the user confirmed a channel and movie; restart persistence remains unverified. A subsequent local scan reports 110 signals (45 warning, 65 info), including 39 in embedded node-forge.
+The 2026-12-05 baseline analysis reported 112 static complexity signals: 49 warnings and 63 informational findings. They are maintenance signals, not confirmed defects. This inventory preserves every original finding; none is marked fixed merely because files moved. The source snapshots have since moved from `codigo/` to `src/`. Refactoring split activation, catalog and detail mapping, live resolution, media request construction, category mapping and catalog normalization. The latest local scan reports 109 signals (44 warning, 65 info), including 39 in embedded node-forge. Counts are not a measure of correctness: extracted helpers can also create new signals.
 
-The application snapshot is minified and the service includes third-party node-forge. The eight current Samsung tests cover selected behaviors, not all branches or Tizen runtime compatibility. Safely resolving each signal requires identifying upstream source ownership, obtaining maintainable source where available, adding behavioral tests, and validating on the target device before replacing the installed package. The previously installed build has not been changed.
+The application snapshot is minified and the service includes third-party node-forge. Tests cover selected behaviors, not all branches or Tizen runtime compatibility. Safely resolving each signal requires identifying upstream source ownership, obtaining maintainable source where available, adding behavioral tests, and validating on the target device. The user confirmed playback for the first maintenance build; playback validation for the later category and catalog changes and restart persistence remain pending.
+
+The following breakdown describes the original baseline, not the latest scan:
 
 | Area | Warning | Info | Disposition |
 | --- | ---: | ---: | --- |

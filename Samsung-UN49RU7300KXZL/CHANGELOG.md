@@ -2,6 +2,13 @@
 
 This is a record of local modifications to upstream app version 1.6.15. Hashes identify device-signed historical builds, not public redistribution artifacts. All observations were recorded on 2026-12-04.
 
+## Unreleased
+
+### Changed
+
+- Split category mapping and catalog item normalization into focused helpers, with characterization tests and independent differential review.
+- A device-signed test candidate was installed privately; playback confirmation and restart persistence remain pending.
+
 ## Maintenance source snapshot 0.1.0 — 2026-12-05
 
 ### Changed
