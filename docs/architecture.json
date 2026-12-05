@@ -8,7 +8,7 @@
     "quality_profile": "showcase",
     "repository": {
       "url": "https://github.com/sansdev98/televisores-modificados.git",
-      "revision": "d8cde17376eea2f672221e5c778dcf1cb6384096",
+      "revision": "e488eadbe65ba6a520924c4668441eb4fa805b3f",
       "link_mode": "web"
     }
   },
@@ -85,12 +85,17 @@
       "id": "codigo",
       "type": "backend",
       "label": "Samsung source",
-      "sublabel": "Partial app and service",
+      "sublabel": "App, service and TLS builder",
       "sources": [
         {
           "path": "Samsung-UN49RU7300KXZL/README.md",
           "line": 7,
           "end_line": 9
+        },
+        {
+          "path": "Samsung-UN49RU7300KXZL/src/prepare_tls_service.py",
+          "line": 1,
+          "end_line": 22
         }
       ]
     },
@@ -206,6 +211,14 @@
       "items": [
         "Local state and signed packages are excluded from Git.",
         "Releases contain reviewed source, not device-signed packages."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "TLS scope",
+      "items": [
+        "Approved CDN identities are configured locally.",
+        "HTTP manifests remain unauthenticated."
       ]
     }
   ]
