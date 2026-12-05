@@ -9,4 +9,4 @@ Each device has its own `README.md`, `CHANGELOG.md`, `src/`, `tests/`, and `rele
 
 To add a TV, create its own device folder and README; `.gitignore` denies other files by default until they are reviewed and explicitly allowed. Never commit keys, certificates, signed packages, sessions, or private logs. Historic package hashes in release inventories identify existing packages; they do not imply that a reproducible or redistributable binary exists.
 
-The [architecture findings inventory](docs/architecture-findings.md) records the current review status of the 112 static complexity signals.
+The [architecture diagram](docs/architecture.html) is a standalone interactive HTML file; download it and open it locally to explore it (GitHub displays HTML as source). Its editable [Archify specification](docs/architecture.json) records the source revision. The [architecture review](docs/architecture-review.md) inventories the latest static complexity signals, and the [baseline findings](docs/architecture-findings.md) preserve the original analysis.

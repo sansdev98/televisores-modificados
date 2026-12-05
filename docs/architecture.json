@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "TV modifications repository architecture",
+    "locale": "en",
+    "output": "docs/architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/sansdev98/televisores-modificados.git",
+      "revision": "d8cde17376eea2f672221e5c778dcf1cb6384096",
+      "link_mode": "web"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "proyecto",
+      "type": "frontend",
+      "label": "Repository",
+      "sublabel": "General guidance and rules",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 1,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "lg",
+      "type": "backend",
+      "label": "LG 55QNED85ASG",
+      "sublabel": "webOS modifications",
+      "sources": [
+        {
+          "path": "LG-55QNED85ASG/README.md",
+          "line": 1,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "samsung",
+      "type": "backend",
+      "label": "Samsung UN49RU7300KXZL",
+      "sublabel": "Tizen modifications",
+      "sources": [
+        {
+          "path": "Samsung-UN49RU7300KXZL/README.md",
+          "line": 1,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "lg_local",
+      "type": "security",
+      "label": "LG local-only",
+      "sublabel": "State and private tools",
+      "sources": [
+        {
+          "path": "LG-55QNED85ASG/README.md",
+          "line": 11,
+          "end_line": 13
+        }
+      ]
+    },
+    {
+      "id": "samsung_local",
+      "type": "security",
+      "label": "Samsung local-only",
+      "sublabel": "State and signed packages",
+      "sources": [
+        {
+          "path": "Samsung-UN49RU7300KXZL/README.md",
+          "line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "id": "codigo",
+      "type": "backend",
+      "label": "Samsung source",
+      "sublabel": "Partial app and service",
+      "sources": [
+        {
+          "path": "Samsung-UN49RU7300KXZL/README.md",
+          "line": 7,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "pruebas",
+      "type": "backend",
+      "label": "Samsung tests",
+      "sublabel": "Offline simulations",
+      "sources": [
+        {
+          "path": "Samsung-UN49RU7300KXZL/README.md",
+          "line": 11,
+          "end_line": 13
+        }
+      ]
+    },
+    {
+      "id": "lg_code",
+      "type": "backend",
+      "label": "LG source and tests",
+      "sublabel": "Patch tool and experiment",
+      "sources": [
+        {
+          "path": "LG-55QNED85ASG/README.md",
+          "line": 11,
+          "end_line": 20
+        }
+      ]
+    },
+    {
+      "id": "releases",
+      "type": "cloud",
+      "label": "Source release inventory",
+      "sublabel": "Per-device provenance",
+      "sources": [
+        {
+          "path": "Samsung-UN49RU7300KXZL/releases/README.md",
+          "line": 1,
+          "end_line": 5
+        },
+        {
+          "path": "LG-55QNED85ASG/releases/README.md",
+          "line": 1,
+          "end_line": 5
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "proyecto",
+      "to": "lg",
+      "label": "organizes"
+    },
+    {
+      "from": "proyecto",
+      "to": "samsung",
+      "label": "organizes"
+    },
+    {
+      "from": "lg",
+      "to": "lg_local",
+      "label": "keeps"
+    },
+    {
+      "from": "samsung",
+      "to": "samsung_local",
+      "label": "keeps"
+    },
+    {
+      "from": "samsung",
+      "to": "codigo",
+      "label": "contains"
+    },
+    {
+      "from": "samsung",
+      "to": "pruebas",
+      "label": "contains"
+    },
+    {
+      "from": "pruebas",
+      "to": "codigo",
+      "label": "exercise"
+    },
+    {
+      "from": "lg",
+      "to": "lg_code",
+      "label": "contains"
+    },
+    {
+      "from": "lg",
+      "to": "releases",
+      "label": "documents"
+    },
+    {
+      "from": "samsung",
+      "to": "releases",
+      "label": "documents"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Repository organization, not physical TV connections.",
+        "Each device keeps its own source, tests and history."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Privacy",
+      "items": [
+        "Local state and signed packages are excluded from Git.",
+        "Releases contain reviewed source, not device-signed packages."
+      ]
+    }
+  ]
+}
