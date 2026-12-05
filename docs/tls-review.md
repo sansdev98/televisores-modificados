@@ -1,10 +1,10 @@
 # Samsung TLS validation review
 
-The Samsung service disables certificate verification globally with `NODE_TLS_REJECT_UNAUTHORIZED=0` and explicitly opts out on multiple HTTPS paths. A network intermediary can therefore impersonate an HTTPS server and read or modify traffic. This issue remains present in maintenance source 0.3.0 and the installed candidate; no TLS security fix is claimed.
+Maintenance source 0.3.0 disables certificate verification globally with `NODE_TLS_REJECT_UNAUTHORIZED=0` and explicitly opts out on multiple HTTPS paths. A network intermediary can therefore impersonate an HTTPS server and read or modify traffic. An unreleased test candidate enables verification and was installed privately; TV playback and endpoint compatibility are pending. No completed TLS security fix is claimed yet.
 
 ## Affected paths
 
-In `Samsung-UN49RU7300KXZL/src/service/tizen-service.js` the overrides affect:
+In the 0.3.0 snapshot of `Samsung-UN49RU7300KXZL/src/service/tizen-service.js` the overrides affect:
 
 - DNS-over-HTTPS lookups.
 - The HTTPS connection pool, media requests and subtitle downloads.
@@ -17,6 +17,8 @@ Several paths connect to a resolved IP while retaining a separate TLS server nam
 ## Evidence and limitations
 
 On 2026-12-05 all ten hard-coded portal endpoints completed a TLS handshake with certificate verification enabled from the local PC's Node runtime, without submitting credentials. In a separate local check, Node accepted a valid public test certificate and rejected expired, hostname-mismatched and self-signed test certificates. These checks do not establish compatibility with the TV's Node version, trust store, DNS-over-HTTPS providers, streaming CDNs, subtitles, redirects or user-provided playlists. The TV's management bridge lists the device and accepts supported TV management commands, but arbitrary console commands returned `closed`; its Node version and certificate trust store were therefore not verified.
+
+The unreleased candidate enables verification on the seven explicit HTTPS paths, removes the global opt-out, verifies the requested hostname for CacheFly, and blocks HTTPS-to-HTTP playlist redirects and more than five redirects. An ephemeral local test certificate verifies that a trusted origin succeeds and an untrusted or mismatched certificate fails, including when the process environment requests TLS verification be disabled. The user has not yet confirmed playback with this candidate on the TV.
 
 The [Node.js 4 HTTPS documentation](https://nodejs.org/download/release/latest-argon/docs/api/https.html) describes `rejectUnauthorized` and certificate verification, and the [Node.js 4 TLS documentation](https://nodejs.org/download/release/v4.8.2/docs/api/tls.html) describes hostname checks. The TV runtime version must be established independently rather than assumed from these references.
 

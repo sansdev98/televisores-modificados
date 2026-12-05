@@ -2,6 +2,12 @@
 
 This is a record of local modifications to upstream app version 1.6.15. Hashes identify device-signed historical builds, not public redistribution artifacts. Entries are dated according to their recorded observations.
 
+## Unreleased
+
+### Security
+
+- A private test candidate enables HTTPS certificate verification and blocks insecure playlist redirects. Offline TLS tests passed; compatibility and playback on the TV are pending user confirmation. See the [TLS review](../docs/tls-review.md).
+
 ## Maintenance source snapshot 0.3.0 — 2026-12-05
 
 ### Changed
