@@ -2,11 +2,12 @@
 
 This is a record of local modifications to upstream app version 1.6.15. Hashes identify device-signed historical builds, not public redistribution artifacts. Entries are dated according to their recorded observations.
 
-## Unreleased
+## Maintenance source snapshot 0.4.0 — 2026-12-05
 
 ### Security
 
-- A private test candidate enabled HTTPS certificate verification and blocked insecure playlist redirects. Offline TLS tests passed, but the user reported channels failed to open. The previous candidate was restored and playback reconfirmed; the root cause remains under investigation. See the [TLS review](../docs/tls-review.md).
+- Enabled HTTPS certificate verification, blocked HTTPS-to-HTTP playlist redirects, and added a user-approved exact-host CacheFly identity policy. A private device-signed candidate played a channel, a movie and a series with audio and video. The user's choice trusts the CDN, not the original hostname; HTTP manifests remain unauthenticated. Restart persistence for this candidate remains unverified. See the [TLS review](../docs/tls-review.md).
+- Added an offline service generator that validates reviewed input hashes and public CA certificates, and restricts private output to a Git-ignored local directory.
 
 ## Maintenance source snapshot 0.3.0 — 2026-12-05
 

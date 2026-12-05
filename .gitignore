@@ -25,6 +25,7 @@
 !/LG-55QNED85ASG/releases/
 !/Samsung-UN49RU7300KXZL/src/
 /Samsung-UN49RU7300KXZL/src/*
+!/Samsung-UN49RU7300KXZL/src/prepare_tls_service.py
 !/Samsung-UN49RU7300KXZL/src/js/
 !/Samsung-UN49RU7300KXZL/src/service/
 /Samsung-UN49RU7300KXZL/src/js/*

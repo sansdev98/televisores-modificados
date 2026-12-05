@@ -37,6 +37,10 @@ test('media TLS accepts trusted origin and rejects untrusted or mismatched certi
     assert.equal((await request({...cdn,port,ca:cert})).status,200);
     assert.equal((await request({...cdn,port})).error.code,'DEPTH_ZERO_SELF_SIGNED_CERT');
     assert.equal((await request({...cdn,port,ca:cert,servername:'wrong.test'})).error.code,'ERR_TLS_CERT_ALTNAME_INVALID');
+    const cdnHttps=context.mediaRequest({url:'https://edge.swzablvpm.example/',headers:{}},'GET',{},'127.0.0.1').options;
+    assert.equal(cdnHttps.servername,'cachefly.net');
+    assert.equal((await request({...cdnHttps,port,ca:cert})).status,200);
+    assert.equal((await request({...cdnHttps,port})).error.code,'DEPTH_ZERO_SELF_SIGNED_CERT');
     const previous=process.env.NODE_TLS_REJECT_UNAUTHORIZED;
     try {
       process.env.NODE_TLS_REJECT_UNAUTHORIZED='0';

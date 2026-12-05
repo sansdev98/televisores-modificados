@@ -20,7 +20,7 @@ certificate = (
     .serial_number(x509.random_serial_number())
     .not_valid_before(now - datetime.timedelta(minutes=5))
     .not_valid_after(now + datetime.timedelta(days=1))
-    .add_extension(x509.BasicConstraints(ca=True, path_length=None), critical=True)
+    .add_extension(x509.BasicConstraints(ca=len(sys.argv) < 3 or sys.argv[2] != "leaf", path_length=None), critical=True)
     .add_extension(x509.SubjectAlternativeName([x509.DNSName("good.test"), x509.DNSName("cachefly.net")]), critical=False)
     .sign(key, hashes.SHA256())
 )
