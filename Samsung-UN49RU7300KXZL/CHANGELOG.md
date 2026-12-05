@@ -2,11 +2,11 @@
 
 This is a record of local modifications to upstream app version 1.6.15. Hashes identify device-signed historical builds, not public redistribution artifacts. Entries are dated according to their recorded observations.
 
-## Unreleased
+## Maintenance source snapshot 0.3.0 — 2026-12-05
 
 ### Changed
 
-- Extracted catalog response error handling and series season grouping into named helpers, with offline characterization tests. A private candidate was installed; the user confirmed channel and movie playback with audio and video, seasons loading and episodes displaying correctly. Restart persistence remains unverified.
+- Extracted catalog response error handling and series season grouping into named helpers, with offline characterization tests. A private candidate was installed; the user confirmed channel and movie playback with audio and video, seasons loading and episodes displaying correctly, and operation after restarting the TV.
 
 ## Maintenance source snapshot 0.2.0 — 2026-12-05
 
