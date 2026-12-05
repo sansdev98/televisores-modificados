@@ -1,6 +1,7 @@
 # Deny by default; add reviewed public paths explicitly.
 /*
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/AGENTS.md
 !/MEMORY.md
