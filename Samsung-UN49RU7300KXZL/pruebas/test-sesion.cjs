@@ -1,0 +1,14 @@
+const fs = require('fs');
+const vm = require('vm');
+const assert = require('assert');
+const crypto = require('crypto');
+const source = fs.readFileSync(require('path').join(__dirname, '../codigo/service/tizen-service.js'), 'utf8');
+const start = source.indexOf('function ensureSession(e)');
+const end = source.indexOf('function itemFromAsset(', start);
+assert(start >= 0 && end > start);
+const code = source.slice(start, end);
+const calls = [];
+const context = { pendingSession:null, session:{ready:false,userId:'',userToken:'',sn:''}, FINGERPRINT_FIXED:{}, SNTOKEN_SALT:'salt', FIXED_MAC:'02:00:00:00:00:00', crypto, HOSTS:['a','b'], setTimeout, console, trim:v=>String(v||'').trim(), randomHex:()=> '1234', call:(path,body,opts,cb)=>{calls.push(path); setTimeout(()=>cb(null,path==='v3/snToken'?{snToken:'test-token'}:{userId:'user',userToken:'token'}),5);} };
+context.global = context; vm.createContext(context);
+vm.runInContext(code,context);
+Promise.all([0,1,2].map(()=>new Promise((resolve,reject)=>context.ensureSession((err)=>err?reject(err):resolve())))).then(()=>{assert.equal(calls.filter(x=>x==='v3/snToken').length,1,'La activación debe compartirse entre solicitudes simultáneas'); assert.equal(calls.filter(x=>x==='v8/active').length,1); console.log('PASS: solicitudes simultáneas comparten la activación');}).catch(e=>{console.error(e.message);process.exitCode=1});

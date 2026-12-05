@@ -1,0 +1,22 @@
+# Publicación por lista permitida; todo lo demás es local por defecto.
+/*
+!/.gitignore
+!/README.md
+!/LG-55QNED85ASG/
+!/Samsung-UN49RU7300KXZL/
+/LG-55QNED85ASG/*
+!/LG-55QNED85ASG/README.md
+/Samsung-UN49RU7300KXZL/*
+!/Samsung-UN49RU7300KXZL/README.md
+!/Samsung-UN49RU7300KXZL/pruebas/
+!/Samsung-UN49RU7300KXZL/licencias/
+!/Samsung-UN49RU7300KXZL/codigo/
+/Samsung-UN49RU7300KXZL/codigo/*
+!/Samsung-UN49RU7300KXZL/codigo/js/
+!/Samsung-UN49RU7300KXZL/codigo/service/
+/Samsung-UN49RU7300KXZL/codigo/js/*
+/Samsung-UN49RU7300KXZL/codigo/service/*
+!/Samsung-UN49RU7300KXZL/codigo/js/app.js
+!/Samsung-UN49RU7300KXZL/codigo/service/tizen-service.js
+# Los datos y copias locales nunca se incorporan por defecto.
+**/local/
